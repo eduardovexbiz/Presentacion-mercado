@@ -1,0 +1,16 @@
+# Comercio Exterior, edición Venezuela: presentación narrada
+
+Presentación web animada y narrada en español: 67 láminas en 7 unidades, unos 40 minutos, con voz femenina o masculina.
+
+Basada en la guía del Ing. Alex Apfata, AprendIA. Material educativo; no es asesoría legal ni aduanera.
+
+## Archivos
+
+- `index.html`: página y estilos
+- `guion.js`: textos, narración y glosario
+- `tiempos.js`: sincronía de la voz y los subtítulos
+- `iconos.js` y `visuales.js`: dibujos y animaciones
+- `reproductor.js`: controles y reproducción
+- `audio/f` y `audio/m`: narración femenina y masculina
+
+Para verla en local: `python3 -m http.server` y abrir `http://localhost:8000`.
