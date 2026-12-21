@@ -14,3 +14,7 @@ Basada en la guía del Ing. Alex Apfata, AprendIA. Material educativo; no es ase
 - `audio/f` y `audio/m`: narración femenina y masculina
 
 Para verla en local: `python3 -m http.server` y abrir `http://localhost:8000`.
+
+## Segunda versión: estilo del libro
+
+En `estilo-libro/`: los mismos dibujos animados con los colores, tarjetas y tipografía de la guía original. Usa la misma narración de `audio/`.
