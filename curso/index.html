@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Aula virtual · Comercio exterior</title>
+<meta name="claude:search" content="Demo de aula virtual para un curso de comercio exterior: inicio de sesión, perfil con foto, menú lateral de lecciones que se desbloquean una por día con cronómetro, y cada lección narrada y animada dentro de la página con una caja para enviar dudas al profesor. Parecido a una plataforma de cursos en línea.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--nv:#0b1f40;--tl:#098191;--bl:#1d5f99;--or:#f0872a;--rd:#d9262f;--bg:#f4f8fa;--pn:#e7f1f6;--bd:#d5e3ea;--mut:#4d6178}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--nv);font:400 16px/1.5 Archivo,system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;line-height:1.08}.up{font-weight:900;font-stretch:88%;text-transform:uppercase}
+.btn{background:var(--or);color:#fff;font-weight:800;border-radius:26px;padding:0 24px;min-height:48px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--nv);border:2px solid var(--bd)}.btn.nv{background:var(--nv)}
+.demo{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style></head><body>
+
+<style>
+#login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#login .art{background:var(--nv);color:#fff;padding:clamp(24px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;position:relative;overflow:hidden}
+#login .art h1{font-size:clamp(34px,4.6vw,64px)}#login .art .ed{display:inline-block;background:var(--or);font-weight:900;font-stretch:90%;text-transform:uppercase;padding:6px 16px;border-radius:8px;margin-top:14px;font-size:clamp(16px,1.6vw,22px)}
+#login .art p{max-width:40ch;color:#cfe0ea;font-size:18px;margin:16px 0 0}
+#login .art ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-weight:600}#login .art li{display:flex;gap:10px;align-items:center}#login .art li b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tl);display:grid;place-items:center;font-size:14px}
+.mark{font-weight:900;font-size:18px;letter-spacing:.01em}.mark i{font-style:normal;color:var(--or)}
+.days{position:absolute;right:-40px;bottom:-30px;display:grid;grid-template-columns:repeat(4,70px);gap:10px;opacity:.16;transform:rotate(-8deg)}.days span{aspect-ratio:1;border-radius:12px;border:3px solid #fff;display:grid;place-items:center;font-weight:900;font-size:26px}
+#login form{align-self:center;justify-self:center;width:min(440px,100%);padding:clamp(24px,5vw,56px) 24px;display:grid;gap:14px}
+.tabs{display:flex;background:var(--pn);border-radius:26px;padding:4px}.tabs button{flex:1;border-radius:22px;font-weight:700;color:var(--mut)}.tabs button[aria-selected=true]{background:#fff;color:var(--nv);box-shadow:0 1px 4px rgba(11,31,64,.12)}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input[type=text],input[type=email],input[type=password],textarea{border:2px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:16px;background:#fff;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--tl)}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--bd)}
+@media(max-width:820px){#login{grid-template-columns:1fr}#login .art{min-height:auto}#login .art ul,.days{display:none}}
+</style>
+<section id="login">
+  <div class="art">
+    <div class="mark">Aprend<i>IA</i> · Aula virtual</div>
+    <div><h1 class="up">Comercio exterior: importaciones, exportaciones y logística internacional</h1><span class="ed">Edición Venezuela</span>
+    <p>Una lección narrada y animada cada día, con el Ing. Alex Apfata. Lo que no entiendas, se lo preguntas directo a tu profesor.</p></div>
+    <ul><li><b>7</b>lecciones, una por día</li><li><b>40</b>minutos de clase narrada</li><li><b>1</b>profesor que responde tus dudas</li></ul>
+    <div class="days" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>✓</span></div>
+  </div>
+  <form id="fLog" novalidate>
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="tIn" aria-selected="true">Iniciar sesión</button><button type="button" role="tab" id="tUp" aria-selected="false">Crear cuenta</button></div>
+    <h2 class="up" id="lTit" style="font-size:30px;margin-top:6px">Bienvenido de vuelta</h2>
+    <label id="lNom" hidden>Nombre y apellido<input type="text" id="iNom" autocomplete="name" placeholder="Ej.: María Pérez"></label>
+    <label>Correo<input type="email" id="iMail" autocomplete="email" placeholder="tu@correo.com" required></label>
+    <label>Contraseña<input type="password" id="iPass" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></label>
+    <p id="lErr" style="margin:0;color:var(--rd);font-weight:600" role="alert"></p>
+    <button class="btn" id="bLog">Entrar al curso</button>
+    <div class="or">o</div>
+    <button type="button" class="btn sec" id="bDemo">Entrar con la cuenta de demostración</button>
+    <p class="demo">Demo: el registro y el progreso se guardan solo en este navegador. La versión final tendrá cuentas reales con base de datos.</p>
+  </form>
+</section>
+
+<style>
+#perfil{min-height:100vh;display:grid;place-items:center;padding:24px}
+#perfil .box{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:clamp(20px,4vw,40px);width:min(560px,100%);display:grid;gap:18px;box-shadow:0 12px 40px rgba(11,31,64,.08)}
+.av{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}
+#pBig{width:112px;height:112px;font-size:40px;margin:auto}
+.cols{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.cols button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--bd)}.cols button[aria-pressed=true]{box-shadow:0 0 0 3px var(--nv)}
+.file{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--bd);border-radius:12px;padding:12px;font-weight:700;color:var(--tl);cursor:pointer}.file input{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<section id="perfil" hidden>
+  <div class="box">
+    <h2 class="up" style="font-size:30px">Tu perfil</h2>
+    <p style="margin:0;color:var(--mut)">Así te verá el profesor cuando le escribas.</p>
+    <div class="av" id="pBig"></div>
+    <label>¿Cómo quieres que te llamemos?<input type="text" id="pNom" autocomplete="name"></label>
+    <div style="display:grid;gap:8px"><b style="font-size:15px">Color del avatar</b><div class="cols" id="pCols"></div></div>
+    <label class="file">Subir una foto<input type="file" id="pFile" accept="image/*"></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="pOk">Guardar y entrar</button><button class="btn sec" id="pQuit" hidden>Quitar foto</button></div>
+  </div>
+</section>
+
+<style>
+#aula{min-height:100vh;display:grid;grid-template-columns:300px minmax(0,1fr)}
+aside{background:var(--nv);color:#fff;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;padding:18px 14px;gap:16px}
+.me{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:rgba(255,255,255,.07);text-align:left;width:100%}.me .av{width:46px;height:46px;font-size:18px}.me b{display:block;line-height:1.2}.me small{color:#a9c3d3}
+.prog{font-size:14px;color:#cfe0ea}.prog i{display:block;height:8px;background:rgba(255,255,255,.15);border-radius:4px;margin-top:6px;overflow:hidden}.prog i::after{content:"";display:block;height:100%;width:var(--p);background:var(--or);border-radius:4px;transition:width .6s}
+nav{display:grid;gap:4px}nav button{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:10px;color:#fff;width:100%}
+nav button:hover{background:rgba(255,255,255,.08)}nav button[aria-current=true]{background:var(--tl)}
+nav .n{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-weight:900}
+nav .t{font-weight:600;font-size:15px;line-height:1.2}nav .t small{display:block;font-weight:400;color:#a9c3d3;font-size:13px}
+nav .lk{opacity:.55}nav .ok .n{background:var(--tl)}nav button[aria-current=true] .n{background:#fff;color:var(--tl)}nav button[aria-current=true] small{color:#e1f3f5}
+nav svg{width:18px;height:18px;fill:currentColor}
+aside .bot{margin-top:auto;display:grid;gap:6px}aside .bot button{color:#cfe0ea;text-align:left;padding:0 10px;border-radius:8px}aside .bot button:hover{background:rgba(255,255,255,.08)}
+.top{display:none}
+main{padding:clamp(16px,3vw,40px);display:grid;gap:22px;align-content:start}
+@media(max-width:860px){#aula{grid-template-columns:1fr}aside{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:9;transform:translateX(-105%);transition:transform .3s}aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(11,31,64,.45)}
+.top{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--nv);color:#fff;padding:6px 12px;z-index:5}.top .mark{flex:1}.top button{color:#fff;min-width:44px}.top svg{width:24px;height:24px;fill:#fff}}
+</style>
+<section id="aula" hidden>
+  <div class="top"><button id="bMenu" aria-label="Abrir menú de lecciones"><svg viewBox="0 0 24 24"><path d="M3 6h18v2.400H3zM3 11h18v2.400H3zM3 16h18v2.400H3z"/></svg></button><div class="mark">Aprend<i>IA</i> · Aula</div><div class="av" id="tAv" style="width:34px;height:34px;font-size:14px"></div></div>
+  <aside id="side">
+    <div class="mark" style="padding:4px 8px">Aprend<i>IA</i> · Aula virtual</div>
+    <button class="me" id="bMe"><div class="av" id="sAv"></div><span><b id="sNom"></b><small>Editar perfil</small></span></button>
+    <div class="prog" id="sProg"></div>
+    <nav id="nav" aria-label="Lecciones"></nav>
+    <div class="bot"><button id="bHome">Inicio del curso</button><button id="bOut">Cerrar sesión</button></div>
+  </aside>
+  <main id="main"></main>
+</section>
+
+<style>
+.hello{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.hello h1{font-size:clamp(28px,3.6vw,48px)}.hello p{margin:8px 0 0;color:var(--mut);font-size:18px}
+.next{background:var(--nv);color:#fff;border-radius:16px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;position:relative;overflow:hidden}
+.next .k{font-size:14px;font-weight:700;color:var(--or);text-transform:uppercase;letter-spacing:.04em}.next h2{font-size:clamp(20px,2.2vw,28px);margin-top:4px}.next p{margin:6px 0 0;color:#cfe0ea}
+.clock{display:flex;gap:8px}.clock div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 0;width:clamp(58px,6.6vw,84px);text-align:center}.clock b{display:block;font-size:clamp(28px,3.4vw,44px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}.clock small{font-size:12px;color:#a9c3d3}
+.clock.sm div{width:52px;padding:6px 0;background:var(--pn)}.clock.sm b{font-size:22px;color:var(--nv)}.clock.sm small{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:2px solid var(--bd);border-radius:16px;padding:18px;display:grid;gap:10px;text-align:left;align-content:start;position:relative;transition:transform .2s,box-shadow .2s}
+.card.go:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(11,31,64,.1);border-color:var(--tl)}
+.card .hd{display:flex;align-items:center;gap:12px}.card .num{width:52px;height:52px;border-radius:14px;background:var(--pn);display:grid;place-items:center;font-weight:900;font-size:24px;color:var(--bl);flex:none}
+.card.done .num{background:var(--tl);color:#fff}.card h3{font-size:18px;font-weight:800}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:20px;padding:3px 10px;background:var(--pn);color:var(--tl);justify-self:start}.tag.or{background:#fdf0e3;color:#b45a0e}.tag.ok{background:var(--tl);color:#fff}
+.bar{height:6px;border-radius:3px;background:var(--pn);overflow:hidden}.bar i{display:block;height:100%;background:var(--tl);border-radius:3px}
+.card.lock{background:repeating-linear-gradient(135deg,#fff 0 14px,#f6f9fb 14px 28px);border-style:dashed}
+.card.lock .num{background:#e4ebef;color:#94a6b3}.card.lock h3{color:#6d8191}
+.lockbig{display:flex;align-items:center;gap:10px;font-weight:900;font-stretch:90%;text-transform:uppercase;font-size:clamp(19px,1.8vw,23px);line-height:1.1;color:var(--nv)}.lockbig svg{width:30px;height:30px;flex:none;fill:var(--or)}
+.card.lock.soon{border-color:var(--or)}
+</style>
+<style>
+.lesson{display:grid;gap:16px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.crumbs h1{font-size:clamp(24px,3vw,40px)}.crumbs .sub{color:var(--mut);font-weight:600}
+.player{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 170px);border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--bd);box-shadow:0 12px 36px rgba(11,31,64,.1)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-aspect-ratio:1/1){.player{aspect-ratio:auto;height:calc(100vh - 150px);height:calc(100dvh - 150px)}}
+.below{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media(max-width:1000px){.below,.hello,.next{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:18px;display:grid;gap:12px;align-content:start}
+.panel h3{font-size:20px}.panel textarea{min-height:110px;resize:vertical}
+.msg{display:flex;gap:10px;align-items:flex-start}.msg .av{width:36px;height:36px;font-size:14px}.msg>div:not(.av){background:var(--pn);border-radius:4px 14px 14px 14px;padding:8px 12px;flex:1}.msg small{display:block;color:var(--mut);font-size:12px}
+.msg.me>div:not(.av){background:#fdf0e3}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+
+<script src="../estilo-libro/guion.js"></script><script src="../estilo-libro/tiempos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLS=["#098191","#1d5f99","#f0872a","#0b1f40","#d9262f","#6b4fa0","#2e8b57","#b45a0e"];
+const LOCK='<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.500A1.500 1.500 0 0 1 20 11.500v9A1.500 1.500 0 0 1 18.500 22h-13A1.500 1.500 0 0 1 4 20.500v-9A1.500 1.500 0 0 1 5.500 10zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z"/></svg>',
+OKI='<svg viewBox="0 0 24 24"><path d="M9.500 16.200 5.300 12l-1.800 1.800 6 6L21 8.300l-1.800-1.800z"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M7 4.500l13 7.500-13 7.500z"/></svg>';
+// Lecciones: una por unidad (la 1 incluye la introducción), con su duración real de narración
+const L=[1,2,3,4,5,6,7].map(u=>{const k=DECK.map((s,i)=>i).filter(i=>DECK[i].u==u||(u==1&&!DECK[i].u));return{u,t:UNITS[u],n:k.length,min:Math.round(k.reduce((a,i)=>a+TIEMPOS.f[i].d,0)/60)}});
+// Calendario de la demo: el curso empezó hace 3 días a las 8:00, así siempre hay 4 lecciones abiertas
+const ini=new Date();ini.setHours(8,0,0,0);ini.setDate(ini.getDate()-3);if(new Date()<ini)ini.setDate(ini.getDate()-1);
+const abre=k=>{const d=new Date(ini);d.setDate(d.getDate()+k);return d};
+const libre=k=>new Date()>=abre(k);
+const fecha=d=>d.toLocaleDateString("es-VE",{weekday:"long",day:"numeric",month:"long"}),hora=d=>d.toLocaleTimeString("es-VE",{hour:"numeric",minute:"2-digit"});
+let db={};try{db=JSON.parse(localStorage.getItem("aula")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("aula",JSON.stringify(db))}catch(e){}};
+let me=db.users&&db.sesion?db.users[db.sesion]:null,modo="in",vista="home",cur=0,tmp=null;
+function av(el,u){el.style.background=u.col||COLS[0];el.innerHTML=u.foto?`<img alt="" src="${u.foto}">`:esc((u.nom||"?").split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase())}
+function show(id){for(const s of["login","perfil","aula"])$(s).hidden=s!=id;scrollTo(0,0)}
+// ---------- acceso
+function tab(m){modo=m;$("tIn").setAttribute("aria-selected",m=="in");$("tUp").setAttribute("aria-selected",m=="up");$("lNom").hidden=m=="in";$("lTit").textContent=m=="in"?"Bienvenido de vuelta":"Crea tu cuenta";$("bLog").textContent=m=="in"?"Entrar al curso":"Crear cuenta";$("iPass").autocomplete=m=="in"?"current-password":"new-password";$("lErr").textContent=""}
+$("tIn").onclick=()=>tab("in");$("tUp").onclick=()=>tab("up");
+function entra(mail,nuevo){db.users=db.users||{};db.sesion=mail;me=db.users[mail];save();if(nuevo){tmp=Object.assign({},me);perfil()}else abrir()}
+$("fLog").onsubmit=e=>{e.preventDefault();const m=$("iMail").value.trim().toLowerCase(),p=$("iPass").value,n=$("iNom").value.trim();db.users=db.users||{};
+if(!/^\S+@\S+\.\S+$/.test(m))return $("lErr").textContent="Escribe un correo válido.";if(p.length<6)return $("lErr").textContent="La contraseña debe tener al menos 6 caracteres.";
+if(modo=="up"){if(!n)return $("lErr").textContent="Escribe tu nombre.";if(db.users[m])return $("lErr").textContent="Ese correo ya tiene cuenta. Inicia sesión.";db.users[m]={nom:n,col:COLS[Object.keys(db.users).length%COLS.length],prog:{},dudas:{}};$("iPass").value="";entra(m,true)}
+else{if(!db.users[m])return $("lErr").textContent="No hay una cuenta con ese correo. Toca «Crear cuenta».";$("iPass").value="";entra(m,false)}};
+$("bDemo").onclick=()=>{db.users=db.users||{};const m="demo@aprendia.shop";if(!db.users[m])db.users[m]={nom:"Estudiante de prueba",col:"#1d5f99",prog:{1:{v:100,ok:1},2:{v:100,ok:1},3:{v:45}},dudas:{2:[{q:"¿En CIF el vendedor responde por daños en el viaje?",r:"No. En CIF el vendedor contrata el seguro, pero el riesgo pasa al comprador cuando la carga está a bordo en el puerto de embarque."}]}};entra(m,false)};
+// ---------- perfil
+function perfil(){show("perfil");$("pNom").value=tmp.nom;$("pCols").innerHTML=COLS.map(c=>`<button type="button" style="background:${c}" aria-label="Color ${c}" aria-pressed="${tmp.col==c}" data-c="${c}"></button>`).join("");av($("pBig"),tmp);$("pQuit").hidden=!tmp.foto}
+$("pCols").onclick=e=>{const b=e.target.closest("button");if(!b)return;tmp.col=b.dataset.c;perfil()};
+$("pNom").oninput=()=>{tmp.nom=$("pNom").value;av($("pBig"),tmp)};
+$("pFile").onchange=()=>{const f=$("pFile").files[0];if(!f)return;const im=new Image(),r=new FileReader();r.onload=()=>{im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(im.width,im.height);c.width=c.height=160;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);tmp.foto=c.toDataURL("image/jpeg",.85);perfil()};im.src=r.result};r.readAsDataURL(f)};
+$("pQuit").onclick=()=>{delete tmp.foto;perfil()};
+$("pOk").onclick=()=>{tmp.nom=tmp.nom.trim()||me.nom;Object.assign(me,tmp);save();abrir()};
+$("bMe").onclick=()=>{tmp=Object.assign({},me);cierra();perfil()};
+$("bOut").onclick=()=>{delete db.sesion;save();me=null;tab("in");show("login")};
+// ---------- aula
+const P=u=>(me.prog[u]||{v:0});
+function abrir(){show("aula");av($("sAv"),me);av($("tAv"),me);$("sNom").textContent=me.nom;vista=="lec"&&cur?leccion(cur):home();lado()}
+function lado(){const hechas=L.filter(l=>P(l.u).ok).length;$("sProg").innerHTML=`Tu avance: <b>${hechas} de 7 lecciones</b><i style="--p:${hechas/7*100}%"></i>`;
+$("nav").innerHTML=L.map((l,k)=>{const lk=!libre(k),ok=P(l.u).ok;return `<button data-u="${l.u}" class="${lk?"lk":""} ${ok?"ok":""}" aria-current="${vista=="lec"&&cur==l.u}"><span class="n">${ok?OKI:lk?LOCK:l.u}</span><span class="t">Lección ${l.u}<small>${esc(l.t)}</small></span>${lk?`<small style="color:#a9c3d3;font-size:12px">${abre(k).toLocaleDateString("es-VE",{day:"numeric",month:"short"})}</small>`:""}</button>`}).join("")}
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b){cierra();const u=+b.dataset.u;libre(u-1)?leccion(u):home(u)}};
+$("bHome").onclick=()=>{cierra();home()};$("bMenu").onclick=()=>$("side").classList.add("open");
+const cierra=()=>$("side").classList.remove("open");document.addEventListener("click",e=>{if($("side").classList.contains("open")&&!e.target.closest("#side,#bMenu"))cierra()});
+function prox(){const k=L.findIndex((l,k)=>!libre(k));return k<0?null:{k,l:L[k],d:abre(k)}}
+function home(foco){vista="home";cur=0;lado();const p=prox(),nom=esc(me.nom.split(" ")[0]);
+$("main").innerHTML=`<div class="hello"><div><h1 class="up">Bienvenido al curso, ${nom}</h1><p>Selecciona la lección que vas a ver hoy. Cada día se abre una nueva.</p></div></div>
+${p?`<div class="next"><div><div class="k">Próxima lección</div><h2>Lección ${p.l.u}: ${esc(p.l.t)}</h2><p>Se desbloquea el ${fecha(p.d)} a las ${hora(p.d)}</p></div><div class="clock" data-t="${+p.d}"></div></div>`:`<div class="next"><div><div class="k">¡Curso completo!</div><h2>Ya tienes todas las lecciones abiertas</h2></div></div>`}
+<div class="grid">${L.map((l,k)=>{const lk=!libre(k),pr=P(l.u),soon=p&&p.k==k;return lk?`<div class="card lock ${soon?"soon":""}" id="c${l.u}"><div class="hd"><span class="num">${l.u}</span><h3>${esc(l.t)}</h3></div><div class="lockbig">${LOCK}Bloqueada hasta el ${abre(k).toLocaleDateString("es-VE",{weekday:"short",day:"numeric",month:"short"})}</div>${soon?`<div class="clock sm" data-t="${+abre(k)}"></div>`:`<span class="demo">Se abre a las ${hora(abre(k))}</span>`}</div>`
+:`<button class="card go ${pr.ok?"done":""}" data-u="${l.u}"><div class="hd"><span class="num">${pr.ok?OKI.replace("<svg",'<svg style="width:28px;fill:#fff"'):l.u}</span><h3>${esc(l.t)}</h3></div><span class="tag ${pr.ok?"ok":pr.v?"or":""}">${pr.ok?"Completada":pr.v?`En curso · ${pr.v} %`:"Disponible"}</span><div class="bar"><i style="width:${pr.ok?100:pr.v}%"></i></div><span class="demo">${l.n} láminas · ${l.min} min · abierta desde el ${abre(k).toLocaleDateString("es-VE",{day:"numeric",month:"short"})}</span></button>`}).join("")}</div>`;
+$("main").querySelectorAll(".card.go").forEach(b=>b.onclick=()=>leccion(+b.dataset.u));if(foco){const c=$("c"+foco);if(c){c.scrollIntoView({block:"center",behavior:"smooth"});c.animate([{transform:"scale(1)"},{transform:"scale(1.03)"},{transform:"scale(1)"}],{duration:600})}}tick()}
+function leccion(u){vista="lec";cur=u;lado();const l=L[u-1],k=u-1,sig=L[u],ok=P(u).ok;
+$("main").innerHTML=`<div class="lesson"><div class="crumbs"><div><div class="sub">Lección ${u} de 7 · ${l.min} minutos</div><h1 class="up">${esc(l.t)}</h1></div><div class="row"><button class="btn sec" id="bBack">Todas las lecciones</button></div></div>
+<div class="player"><iframe src="../estilo-libro/?u=${u}" title="Lección ${u}: ${esc(l.t)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+<div class="below"><div class="panel"><h3 class="up">¿Algo no quedó claro? Pregúntale a Abilio</h3><p class="demo" style="margin:0">Tu profesor recibe tu duda con el número de lámina y te responde aquí.</p><div id="chat" style="display:grid;gap:10px"></div><label for="dq" class="demo" style="font-weight:600">Tu pregunta</label><textarea id="dq" placeholder="Ej.: En la lámina 5 no entendí cuándo pasa el riesgo al comprador…"></textarea><div class="row"><button class="btn" id="dSend">Enviar a Abilio</button><span class="demo" id="dInfo"></span></div></div>
+<div class="panel"><h3 class="up">Tu avance</h3><div class="bar" style="height:10px"><i id="pv" style="width:${ok?100:P(u).v}%"></i></div><p style="margin:0" id="pt">${ok?"Completaste esta lección.":`Vas por el ${P(u).v} %.`}</p>
+<div class="row"><button class="btn nv" id="bDone" ${ok?"disabled":""}>${ok?"Lección completada":"Marcar como completada"}</button></div>
+${sig?(libre(u)?`<button class="btn sec" id="bSig">Siguiente: Lección ${sig.u}</button>`:`<div class="lockbig" style="font-size:18px">${LOCK}La lección ${sig.u} se abre el ${fecha(abre(u))}</div><div class="clock sm" data-t="${+abre(u)}"></div>`):`<p style="margin:0;font-weight:700">Esta es la última lección del curso.</p>`}</div></div></div>`;
+$("bBack").onclick=()=>home();$("bDone").onclick=()=>marca(u,true);if($("bSig"))$("bSig").onclick=()=>leccion(u+1);$("dSend").onclick=()=>duda(u);chat(u);scrollTo(0,0);tick()}
+let lam=1;
+function chat(u){const D=(me.dudas[u]||[]);$("chat").innerHTML=D.map(d=>`<div class="msg me"><div class="av" style="background:${me.col}">${me.foto?`<img alt="" src="${me.foto}">`:esc(me.nom[0].toUpperCase())}</div><div>${esc(d.q)}<small>${d.l?`Lámina ${d.l} · `:""}tú</small></div></div>`+(d.r?`<div class="msg"><div class="av" style="background:var(--or)">AA</div><div>${esc(d.r)}<small>Abilio</small></div></div>`:`<p class="demo" style="margin:0 0 0 46px">Enviada. Abilio te responderá aquí.</p>`)).join("")}
+function duda(u){const q=$("dq").value.trim();if(!q){$("dInfo").textContent="Escribe tu pregunta primero.";return}(me.dudas[u]=me.dudas[u]||[]).push({q,l:lam});save();$("dq").value="";$("dInfo").textContent="";chat(u)}
+function marca(u,ok,v){const p=me.prog[u]=me.prog[u]||{v:0};if(v!=null)p.v=Math.max(p.v,v);if(ok){p.ok=1;p.v=100}save();if(vista=="lec"&&cur==u){$("pv").style.width=(p.ok?100:p.v)+"%";$("pt").textContent=p.ok?"Completaste esta lección.":`Vas por el ${p.v} %.`;if(p.ok){$("bDone").disabled=true;$("bDone").textContent="Lección completada"}}lado()}
+addEventListener("message",e=>{const m=e.data;if(!m||!m.curso||!me||vista!="lec"||m.u!=cur)return;if(m.lamina){lam=m.lamina;marca(cur,false,Math.round(m.lamina/m.total*100))}if(m.fin)marca(cur,true)});
+// cronómetros
+const two=n=>String(n).padStart(2,"0");let rel=false;
+function tick(){document.querySelectorAll(".clock[data-t]").forEach(c=>{let s=Math.max(0,Math.floor((+c.dataset.t-Date.now())/1000));if(!s&&!rel){rel=true;setTimeout(()=>{rel=false;vista=="lec"?leccion(cur):home()},800)}
+const v=[[Math.floor(s/86400),"días"],[Math.floor(s/3600)%24,"horas"],[Math.floor(s/60)%60,"min"],[s%60,"seg"]];c.innerHTML=v.map(([n,t])=>`<div><b>${two(n)}</b><small>${t}</small></div>`).join("")})}
+setInterval(tick,1000);
+// arranque
+if(me)abrir();else show("login");
+}
+</script>
+</body></html>

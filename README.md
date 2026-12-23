@@ -18,3 +18,7 @@ Para verla en local: `python3 -m http.server` y abrir `http://localhost:8000`.
 ## Segunda versión: estilo del libro
 
 En `estilo-libro/`: los mismos dibujos animados con los colores, tarjetas y tipografía de la guía original. Usa la misma narración de `audio/`.
+
+## Demo del aula virtual
+
+En `curso/`: inicio de sesión, perfil con foto, menú de lecciones que se desbloquean una por día con cronómetro, y cada lección con la presentación (`estilo-libro/?u=N`) y una caja de dudas para el profesor. Es una demo: las cuentas y el avance se guardan solo en el navegador.
